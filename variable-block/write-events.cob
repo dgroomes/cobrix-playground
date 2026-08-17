@@ -1,0 +1,41 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. WRITE-EVENTS.
+
+       ENVIRONMENT DIVISION.
+       INPUT-OUTPUT SECTION.
+       FILE-CONTROL.
+           SELECT EVENT-FILE ASSIGN TO ".local/events-v.dat"
+               ORGANIZATION IS SEQUENTIAL.
+
+       DATA DIVISION.
+       FILE SECTION.
+       FD  EVENT-FILE
+           RECORD IS VARYING IN SIZE FROM 11 TO 15 CHARACTERS
+           DEPENDING ON WS-REC-LEN.
+           COPY "event.cpy".
+
+       WORKING-STORAGE SECTION.
+       01  WS-REC-LEN          PIC 9(4) COMP.
+
+       PROCEDURE DIVISION.
+       MAIN-PROCEDURE.
+           OPEN OUTPUT EVENT-FILE.
+
+           MOVE "N" TO REC-TYPE.
+           MOVE "HELLO" TO NOTE.
+           MOVE 11 TO WS-REC-LEN.
+           WRITE EVENT-RECORD.
+
+           MOVE "A" TO REC-TYPE.
+           MOVE "PAYMENT" TO NOTE.
+           MOVE 1250.50 TO AMOUNT.
+           MOVE 15 TO WS-REC-LEN.
+           WRITE EVENT-RECORD.
+
+           MOVE "N" TO REC-TYPE.
+           MOVE "FOLLOW-UP" TO NOTE.
+           MOVE 11 TO WS-REC-LEN.
+           WRITE EVENT-RECORD.
+
+           CLOSE EVENT-FILE.
+           STOP RUN.

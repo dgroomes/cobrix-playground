@@ -1,0 +1,11 @@
+[versions]
+slf4j = "2.0.17" # SLF4J releases: https://www.slf4j.org/news.html
+spark = "4.2.0" # Apache Spark releases: https://spark.apache.org/releases.html
+cobrix = "2.11.0" # Cobrix releases: https://github.com/AbsaOSS/cobrix/releases
+
+
+[libraries]
+slf4j-api = { module = "org.slf4j:slf4j-api", version.ref = "slf4j" }
+slf4j-simple = { module = "org.slf4j:slf4j-simple", version.ref = "slf4j" }
+spark-sql = { module = "org.apache.spark:spark-sql_2.13", version.ref = "spark" }
+spark-cobol = { module = "za.co.absa.cobrix:spark-cobol_2.13", version.ref = "cobrix" }

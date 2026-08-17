@@ -1,0 +1,15 @@
+[versions]
+slf4j = "2.0.17" # SLF4J releases: https://www.slf4j.org/news.html
+scala = "2.13.18" # cobol-parser_2.13 marks this provided
+cobrix = "2.11.0" # Cobrix releases: https://github.com/AbsaOSS/cobrix/releases
+junit = "6.1.3" # JUnit releases: https://junit.org/
+
+
+[libraries]
+slf4j-api = { module = "org.slf4j:slf4j-api", version.ref = "slf4j" }
+slf4j-simple = { module = "org.slf4j:slf4j-simple", version.ref = "slf4j" }
+scala-library = { module = "org.scala-lang:scala-library", version.ref = "scala" }
+cobol-parser = { module = "za.co.absa.cobrix:cobol-parser_2.13", version.ref = "cobrix" }
+junit-bom = { module = "org.junit:junit-bom", version.ref = "junit" }
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
+junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }

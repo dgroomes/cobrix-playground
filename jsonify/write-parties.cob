@@ -1,0 +1,39 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. WRITE-PARTIES.
+
+       ENVIRONMENT DIVISION.
+       INPUT-OUTPUT SECTION.
+       FILE-CONTROL.
+           SELECT PARTY-FILE ASSIGN TO ".local/parties.dat"
+               ORGANIZATION IS SEQUENTIAL.
+
+       DATA DIVISION.
+       FILE SECTION.
+       FD  PARTY-FILE
+           RECORD IS VARYING IN SIZE FROM 26 TO 33 CHARACTERS
+           DEPENDING ON WS-REC-LEN.
+           COPY "party.cpy".
+
+       WORKING-STORAGE SECTION.
+       01  WS-REC-LEN          PIC 9(4) COMP.
+
+       PROCEDURE DIVISION.
+       MAIN-PROCEDURE.
+           OPEN OUTPUT PARTY-FILE.
+
+           MOVE "C" TO SEGMENT-ID.
+           MOVE 10001 TO COMPANY-ID.
+           MOVE "ACME CORP" TO COMPANY-NAME.
+           MOVE 9999.00 TO BALANCE.
+           MOVE 26 TO WS-REC-LEN.
+           WRITE PARTY-RECORD.
+
+           MOVE "P" TO SEGMENT-ID.
+           MOVE 10001 TO COMPANY-ID.
+           MOVE "ADA LOVELACE" TO PERSON-NAME.
+           MOVE "555-0101" TO PHONE.
+           MOVE 33 TO WS-REC-LEN.
+           WRITE PARTY-RECORD.
+
+           CLOSE PARTY-FILE.
+           STOP RUN.
